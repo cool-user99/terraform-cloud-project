@@ -1,5 +1,4 @@
-@'
-# Terraform
+﻿# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
@@ -18,4 +17,12 @@ terraform.tfvars
 # Windows / IDE
 .vscode/
 Thumbs.db
-'@ | Set-Content -Path .gitignore -Encoding ascii
+
+# Captures et documents rendus séparément (ne jamais versionner)
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Rapport LaTeX
+report/
