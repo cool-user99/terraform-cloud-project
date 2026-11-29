@@ -137,3 +137,10 @@ variable "storage_force_destroy" {
   default     = false
 }
 
+
+variable "encrypt_volumes" {
+  description = "Chiffre le volume racine des instances"
+  type        = bool
+  default     = true
+}
+

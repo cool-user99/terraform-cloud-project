@@ -58,6 +58,7 @@ module "compute" {
   instance_type         = var.instance_type
   min_size              = var.min_size
   max_size              = var.max_size
+  encrypt_volumes       = var.encrypt_volumes
 }
 
 module "database" {
@@ -79,3 +80,4 @@ module "storage" {
   create_bucket = var.storage_create_bucket
   force_destroy = var.storage_force_destroy
 }
+

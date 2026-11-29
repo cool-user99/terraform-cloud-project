@@ -91,7 +91,7 @@ Chaque module contient `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf` et
 | `min_size`, `max_size` | 2 et 4 (prod : 2 et 6) | Taille de l'Auto Scaling Group |
 | `db_instance_class` | `db.t3.micro` | Classe RDS |
 | `project_name` | `cloud5` | Préfixe de nommage |
-| `encrypt_volumes` | `false` | Chiffrement du volume racine (voir limites) |
+| `encrypt_volumes` | `true` | Chiffrement du volume racine des instances |
 | `certificate_arn` | `null` | Active HTTPS si renseigné |
 
 Outputs : `alb_url`, `db_endpoint`, `vpc_id`, listes de sous-réseaux, `asg_name`, `assets_bucket_name`.
@@ -115,7 +115,7 @@ Voir [docs/costs.md](docs/costs.md) et [docs/security.md](docs/security.md). La 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
 | `AccessDenied` sur `GetBucketObjectLockConfiguration` | Politique de l'organisation (Learner Lab) | Créer le bucket par script, `storage_create_bucket = false` |
-| Instances terminées avec `Client.InternalError` | Volume racine chiffré, clé KMS inaccessible à l'Auto Scaling | `encrypt_volumes = false` |
+| Instances terminées dès le lancement (`Client.InternalError`) | Cause non établie : observé au premier déploiement, absent au second avec volumes chiffrés | Relancer `terraform apply` ; en dernier recours `encrypt_volumes = false` |
 | `-target=module.x` : Invalid target | PowerShell coupe l'argument au point | Écrire `"-target=module.x"` entre guillemets |
 | 503 sur l'URL du Load Balancer | Aucune cible saine | Attendre deux à trois minutes, vérifier le Target Group |
 | `ExpiredToken` | Session Learner Lab expirée | Renouveler les identifiants et les secrets GitHub |
