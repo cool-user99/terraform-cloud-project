@@ -35,7 +35,10 @@ Ces écarts viennent des politiques de l'organisation du compte, pas d'un choix 
 |---|---|---|
 | Bucket d'état créé avec la CLI, pas avec Terraform | Une politique refuse `GetBucketObjectLockConfiguration`, lue par le provider | Créer le bucket avec Terraform |
 | Bucket de ressources créé par script (`storage_create_bucket = false`) | Même politique | `storage_create_bucket = true` |
-| Volume racine des instances non chiffré (`encrypt_volumes = false`) | L'Auto Scaling ne peut pas utiliser la clé KMS : lancement en erreur `Client.InternalError` | `encrypt_volumes = true` |
 | Profil `LabInstanceProfile` au lieu d'un rôle dédié | Création de rôles IAM bloquée | `create_iam_role = true` (rôle limité à SSM) |
 | Identifiants temporaires dans les secrets GitHub | Pas de fournisseur OIDC possible | Fédération OIDC GitHub vers un rôle IAM |
 | HTTP uniquement | Pas de certificat ACM | Renseigner `certificate_arn` : le module active HTTPS et redirige HTTP |
+
+## Remarque sur le chiffrement du volume racine
+
+Lors du premier déploiement, les instances lancées par l'Auto Scaling Group ont été terminées avec `Client.InternalError` alors que leur volume racine était chiffré. Le déploiement a abouti avec `encrypt_volumes = false`, puis un second déploiement avec des volumes chiffrés a fonctionné sans modification. La cause du premier échec n'est donc pas établie (propagation du rôle de service Auto Scaling ou de la clé KMS au premier lancement, par exemple). L'option `encrypt_volumes` reste disponible, avec le chiffrement activé par défaut.
